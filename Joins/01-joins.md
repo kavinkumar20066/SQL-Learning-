@@ -237,19 +237,44 @@ We use two aliases:
 | CROSS JOIN | Every possible row combination |
 | SELF JOIN | A table joined to itself |
 
-## 9. Pie chart – Classification of JOIN concepts
+## 9. Visual diagrams – Understand each JOIN
 
-The chart below is a **learning classification only**. It is not a percentage of returned rows. Actual result sizes depend on the data and join condition.
+The diagrams below show which rows are returned by each JOIN.
 
-```mermaid
-pie showData
-    title JOIN concepts (classification, not row percentages)
-    "Matching rows - INNER" : 1
-    "Preserve one/both sides - OUTER" : 1
-    "All combinations - CROSS" : 1
-    "Same table - SELF" : 1
-    "Unmatched rows - ANTI" : 1
-```
+- **Circle A (blue):** the left table, written after `FROM`.
+- **Circle B (orange):** the right table, written after `JOIN`.
+- **Green area:** the rows included in the result.
+- **Overlapping area:** rows that have matching values in the join columns.
+
+![Visual diagrams for INNER, LEFT, RIGHT, FULL OUTER, CROSS, and SELF JOIN](join-diagrams.svg)
+
+### How to understand each diagram
+
+**1. INNER JOIN**
+
+Only the green overlapping area is returned. A row must have a match in both tables.
+
+**2. LEFT JOIN**
+
+The entire left circle (A) is green. Every row from the left table is returned. Matching data from the right table is added; unmatched right-side columns become `NULL`.
+
+**3. RIGHT JOIN**
+
+The entire right circle (B) is green. Every row from the right table is returned. Matching data from the left table is added; unmatched left-side columns become `NULL`.
+
+**4. FULL OUTER JOIN**
+
+Both circles are green. Every row from both tables is returned. Where there is no match, the other table's columns become `NULL`.
+
+**5. CROSS JOIN**
+
+A Venn diagram is not suitable for CROSS JOIN because it does not look for matching rows. The diagram shows every row from A connected to every row from B. If A has 3 rows and B has 2 rows, the result has `3 × 2 = 6` combinations.
+
+**6. SELF JOIN**
+
+A SELF JOIN connects a table to itself. The diagram shows the same Employees table used twice with different aliases: `E` for an employee and `M` for that employee's manager.
+
+**Important:** These are visual guides to row inclusion, not pie charts or percentage measurements. The number of rows returned by a JOIN depends on the actual table data and matching condition.
 
 ## 10. Practice questions
 
