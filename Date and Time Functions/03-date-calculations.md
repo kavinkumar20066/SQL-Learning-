@@ -16,17 +16,21 @@ The main functions in this lesson are DATEADD(), DATEDIFF(), DATETRUNC(), and EO
 
 ## 2. DATEADD()
 
-**Purpose:** Adds a specified number of date/time units to a date. A negative number subtracts units.
+**Purpose:** Adds a specified number of date/time units to a date. A negative value subtracts units.
 
 **Syntax:**
 
 ```sql
-DATEADD(datepart, number, date)
+DATEADD(part, value, start_date)
 ```
 
-- datepart: the unit to add, such as DAY, MONTH, or YEAR.
-- number: how many units to add (negative values subtract).
-- date: the starting date/time value.
+| Argument | Meaning |
+|---|---|
+| part | The date/time unit, such as DAY, MONTH, or YEAR |
+| value | The number of units to add. Use a negative number to subtract |
+| start_date | The date/time value from which the calculation starts |
+
+**Remember the order:** part → value → start_date.
 
 **Example 1 – Add days:**
 
@@ -79,8 +83,16 @@ Result: 2026-02-28.
 **Syntax:**
 
 ```sql
-DATEDIFF(datepart, startdate, enddate)
+DATEDIFF(part, start_date, end_date)
 ```
+
+| Argument | Meaning |
+|---|---|
+| part | The date/time unit to compare, such as DAY, MONTH, or YEAR |
+| start_date | The starting date/time value |
+| end_date | The ending date/time value |
+
+**Remember the order:** part → start_date → end_date.
 
 **Example 1 – Difference in days:**
 
@@ -120,7 +132,19 @@ Result: 1, because a year boundary was crossed, even though only one day separat
 
 **Important:** DATEDIFF() returns an INT and can overflow for very large differences at small units such as milliseconds. SQL Server also provides DATEDIFF_BIG() for larger ranges.
 
-## 4. DATETRUNC()
+## 4. DATEADD() vs DATEDIFF()
+
+| Function | What it does | Argument order |
+|---|---|---|
+| DATEADD() | Adds or subtracts a number of date/time units | part, value, start_date |
+| DATEDIFF() | Counts date/time boundaries between two values | part, start_date, end_date |
+
+**Easy way to remember:**
+
+- DATEADD() needs a **value** because you tell SQL Server how many days, months, or years to add or subtract.
+- DATEDIFF() needs a **start date and end date** because you want SQL Server to calculate the difference between them.
+
+## 5. DATETRUNC()
 
 **Purpose:** Truncates a date/time value to the beginning of a specified date part. Smaller parts are set to their starting values.
 
@@ -154,7 +178,7 @@ SELECT
 
 Common date parts include YEAR, QUARTER, MONTH, WEEK, DAY, HOUR, MINUTE, and SECOND. WEEK truncation follows SQL Server's week-start rules, which are affected by SET DATEFIRST.
 
-## 5. EOMONTH()
+## 6. EOMONTH()
 
 **Purpose:** Returns the last day of the month for a given date. You can optionally move forward or backward by a number of months first.
 
@@ -194,7 +218,7 @@ SELECT EOMONTH('2026-12-02', -1) AS PreviousMonthEnd;
 
 **Explanation:** The second argument shifts the starting date by the specified number of months, then EOMONTH() returns that month's final date.
 
-## 6. DATETRUNC() vs EOMONTH()
+## 7. DATETRUNC() vs EOMONTH()
 
 | Function | Returns |
 |---|---|
@@ -206,7 +230,7 @@ For '2026-12-02':
 - DATETRUNC(MONTH, ...) → 2026-12-01 00:00:00
 - EOMONTH(...) → 2026-12-31
 
-## 7. Practical examples with an Orders table
+## 8. Practical examples with an Orders table
 
 **Orders due 7 days after the order date:**
 
@@ -248,19 +272,21 @@ SELECT
 FROM Orders;
 ```
 
-## 8. Practice questions
+## 9. Practice questions
 
-1. Add 15 days to '2025-08-15'.
-2. Subtract 2 months from '2026-06-20'.
-3. Find the number of day boundaries between '2026-01-01' and '2026-01-31'.
+1. Add 15 days to '2025-08-15' using DATEADD().
+2. Subtract 2 months from '2026-06-20' using DATEADD().
+3. Find the number of day boundaries between '2026-01-01' and '2026-01-31' using DATEDIFF().
 4. Explain why DATEDIFF(MONTH, '2026-01-31', '2026-02-01') returns 1.
 5. Find the first day of December 2026 using DATETRUNC().
 6. Find the last day of February 2024 using EOMONTH().
 7. Display each order's due date as 30 days after OrderDate.
+8. Write the syntax of DATEADD() and explain its three arguments.
+9. Write the syntax of DATEDIFF() and explain its three arguments.
 
 ## Key takeaway
 
-- DATEADD() moves a date forward or backward.
-- DATEDIFF() counts datepart boundaries crossed, not necessarily complete elapsed units.
+- DATEADD(part, value, start_date) adds or subtracts a specified number of date/time units.
+- DATEDIFF(part, start_date, end_date) counts datepart boundaries crossed, not necessarily complete elapsed units.
 - DATETRUNC() returns the beginning of a selected date part (SQL Server 2022+).
 - EOMONTH() returns the last calendar day of a month.
